@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Математик 6–9 | Суралцъя, бодъё, шалгуулъя</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--sky:#eff6ff;--ink:#172033;--muted:#64748b;--line:#dbe4f0;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f5f7fb;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#172554,#2563eb);color:white;padding:28px max(20px,calc((100% - 1100px)/2))}
+header h1{margin:0 0 7px;font-size:clamp(25px,4vw,38px)}header p{margin:0;color:#dbeafe}
+main{max-width:1100px;margin:22px auto;padding:0 16px}.layout{display:grid;grid-template-columns:250px 1fr;gap:18px}
+aside,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 20px #1725540a}
+aside{align-self:start;position:sticky;top:12px}label{font-weight:700;font-size:14px;display:block;margin:8px 0}
+select,button,input{font:inherit}select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}button.secondary{background:#eaf1ff;color:#1d4ed8}button:disabled{opacity:.5;cursor:not-allowed}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tab{background:#e9eef8;color:#334155}.tab.active{background:var(--blue);color:white}
+.topic-list{display:grid;gap:7px;margin-top:12px}.topic-btn{background:#f8fafc;color:#334155;text-align:left;border:1px solid var(--line);font-weight:600}.topic-btn.active{background:#dbeafe;border-color:#93c5fd;color:#1d4ed8}
+h2{margin:0 0 8px;font-size:24px}h3{margin:18px 0 8px;font-size:18px}.muted{color:var(--muted)}.pill{display:inline-block;background:#e0eafe;color:#1e40af;padding:3px 9px;border-radius:30px;font-size:12px;font-weight:800}
+.step{background:#f8fafc;border-left:4px solid var(--blue);padding:12px 14px;border-radius:8px;margin:10px 0}
+.formula{background:#f0fdf4;border:1px solid #bbf7d0;padding:13px;border-radius:10px;font-size:18px;font-weight:700}
+.question{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.question p{margin:0 0 10px;font-weight:650}
+.answer{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:9px}.feedback{font-size:14px;margin-top:7px;font-weight:650}.ok{color:var(--green)}.no{color:var(--red)}
+.hidden{display:none}.score{font-size:22px;font-weight:800;margin:12px 0}.small{font-size:13px}.footer{color:var(--muted);text-align:center;padding:28px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{border:1px solid var(--line);padding:13px;border-radius:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{position:static}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>📘 Математик 6–9</h1><p>Ойлго • Дасгал хий • Өөрийгөө шалга • Томьёогоо давт</p></header>
+<main>
+<div class="layout">
+<aside>
+<label for="grade">Ангиа сонгох</label><select id="grade"></select>
+<label>Сэдвээ сонгох</label><div class="topic-list" id="topics"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<p class="small muted">Энэ сайт нээлттэй, үнэ төлбөргүй. Бүртгэл шаардахгүй. Ахиц, оноо нь энэ төхөөрөмжийн тухайн хуудсанд харагдана.</p>
+</aside>
+<section class="panel">
+<div id="welcome"><span class="pill">СУРАЛЦАХ ТӨВ</span><h2 style="margin-top:12px">Математикаа алхам алхмаар сайжруулъя!</h2><p class="muted">Зүүн талаас анги болон сэдвээ сонгоорой. Сэдэв бүрд товч заавар, 5 дасгал, 5 асуулттай шалгалт, томьёоны загвар бий.</p>
+<div class="cards"><div class="card"><b>1. Бодлого заах</b><p class="muted small">Ойлголт, жишээ, бодох дараалал.</p></div><div class="card"><b>2. Дасгал ажиллах</b><p class="muted small">Хариугаа оруулж тайлбартай шалгана.</p></div><div class="card"><b>3. Шалгалт өгөх</b><p class="muted small">5 асуултад хариулж оноогоо үзнэ.</p></div><div class="card"><b>4. Томьёоны сан</b><p class="muted small">Хэрэгтэй дүрэм, томьёогоо тусад нь давтана.</p></div></div>
+</div>
+<div id="lesson" class="hidden">
+<span class="pill" id="gradeLabel"></span><h2 id="topicTitle" style="margin-top:10px"></h2>
+<nav><button class="tab active" data-tab="teach">📖 Заавар</button><button class="tab" data-tab="practice">✏️ Дасгал</button><button class="tab" data-tab="test">📝 Шалгалт</button><button class="tab" data-tab="formula">📐 Томьёо</button></nav>
+<div id="teach" class="tabcontent"></div><div id="practice" class="tabcontent hidden"></div><div id="test" class="tabcontent hidden"></div><div id="formula" class="tabcontent hidden"></div>
+</div>
+</section></div>
+</main><div class="footer">Математик 6–9 · Суралцахад амжилт хүсье!<br><span class="small">Багшийн тайлбар, сурах бичгийн хөтөлбөртэй тулган ашиглаарай.</span></div>
+<script>
+const curriculum = {
+"6":[
+["Натурал тоо ба үйлдэл","Натурал тоо нь 1, 2, 3, ... . Үйлдлийн дараалал: хаалт → зэрэг → үржих/хуваах → нэмэх/хасах.","Эхлээд хаалт, дараа нь үржих ба хуваахыг зүүнээс баруун тийш, эцэст нь нэмэх ба хасахыг бодно.","Үйлдлийн дараалал: ( ) → ×, ÷ → +, −","24 + 6 × 3",42,"(24+6)×3",90,"84 ÷ 7",12,"125 − 48",77,"36 + 64 ÷ 8",44],
+["Энгийн бутархай ба хувь","Бутархай нь бүхлийг тэнцүү хэсэгт хуваасныг илэрхийлнэ. Хувь гэдэг нь зууны хэсэг юм.","Ижил нэртэй бутархайг нэмэхдээ хүртвэрүүдийг нэмнэ. Хувийг бутархай болгохдоо 100-д хуваана.","a/b + c/b = (a+c)/b; p% = p/100","1/4 + 2/4",0.75,"3/5-ийн аравтын бутархай",0.6,"200-ийн 25%",50,"2/3 + 1/3",1,"80-ийн 10%",8],
+["Алгебрын илэрхийлэл","Үсэг нь үл мэдэгдэх тоог тэмдэглэнэ. Илэрхийлэлд тоо, үсэг, үйлдлийн тэмдэг орно.","Үсгийн оронд өгсөн тоог орлуулж, үйлдлийн дарааллаар бодно. Ижил гишүүдийг нэгтгэнэ.","a+a=2a; a×b=ab","x=4 үед 3x+2",14,"a=5 үед 2a−3",7,"4x+2x",6,"y=3 үед y²+1",10,"7m−2m",5],
+["Геометрийн үндэс","Периметр нь дүрсний хүрээний урт, талбай нь эзэлж буй хавтгайн хэмжээ юм.","Тэгш өнцөгтийн периметрт урт ба өргөнийг хоёр дахин нийлүүлнэ. Талбайд үржүүлнэ.","P=2(a+b); S=a×b; квадратын S=a²","Урт 8, өргөн 3 тэгш өнцөгтийн талбай",24,"Тал 5 квадратын периметр",20,"Урт 7, өргөн 2 тэгш өнцөгтийн периметр",18,"Тал 6 квадратын талбай",36,"Гурвалжны өнцгүүдийн нийлбэр",180]
+],
+"7":[
+["Харьцаа ба пропорц","Харьцаа нь хоёр хэмжигдэхүүнийг харьцуулна. Пропорц бол хоёр харьцааны тэнцэтгэл юм.","a:b харьцааг ижил тоонд хувааж хялбарчилна. Пропорцод захын үржвэрүүд тэнцүү.","a:b=c:d бол ad=bc","12:18 харьцааг хялбарчил", "2:3","3:5 = x:20 үед x",12,"4:7 харьцааны нийлбэр 33 бол эхний тоо",12,"2:3 харьцаанд нийт 25 бол бага хэсэг",10,"5:8 = 15:x үед x",24],
+["Хувь ба пропорциональ хамаарал","Хувь нь 100-аас хэдэн хэсэг авсныг илэрхийлнэ. Шууд пропорциональ үед нэг нь өсөхөд нөгөө нь ижил харьцаагаар өснө.","Тооны p хувийг олохдоо тухайн тоог p/100-аар үржүүлнэ.","A-ийн p% = A×p/100","240-ийн 15%",36,"80-ийг 25%-иар нэмэгдүүл",100,"150-ийн 20%",30,"60-ийг 10%-иар бууруул",54,"40 нь 200-ийн хэдэн хувь вэ?",20],
+["Рационал тоо","Рационал тоог a/b (b≠0) хэлбэрээр бичиж болно. Эерэг ба сөрөг тоо орно.","Нэмэхдээ тэмдгийг харгалзана. Өөр тэмдэгтэй тоонуудын абсолют утгыг хасаж, их абсолют утгатай тооны тэмдгийг авна.","(−a)×(−b)=ab; (−a)×b=−ab","−7+12",5,"−4−6",-10,"−3×(−5)",15,"18÷(−3)",-6,"−2+ (−9)",-11],
+["Нэг хувьсагчтай тэгшитгэл","Тэгшитгэл нь үл мэдэгдэхтэй тэнцэтгэл. Зорилго нь хувьсагчийг ганцаар үлдээх юм.","Хоёр талд ижил үйлдэл хийнэ. Нэмэгдсэн тоог хасаж, үржүүлэгчийг хуваана.","ax+b=c бол x=(c−b)/a","x+7=19",12,"3x=27",9,"2x−5=11",8,"x/4=6",24,"5x+2=22",4],
+["Геометр: өнцөг ба олон өнцөгт","Дэлгэмэл өнцөг 180°, бүтэн өнцөг 360°. Гурвалжны дотоод өнцгүүдийн нийлбэр 180°.","Гурвалжны үл мэдэгдэх өнцгийг 180°-аас мэдэгдэж буй өнцгүүдийн нийлбэрийг хасаж олно.","Гурвалжин: A+B+C=180°","Гурвалжны өнцөг 50°, 60° бол гурав дахь нь",70,"Шулуун өнцгийн нэг хэсэг 125° бол нөгөө нь",55,"Квадратын нэг өнцөг",90,"Гурвалжны хоёр өнцөг 40°, 80° бол гурав дахь",60,"Бүтэн өнцгийн 1/4",90]
+],
+"8":[
+["Зэрэг ба язгуур","Зэрэг нь ижил тоог олон дахин үржүүлснийг товчилно. Квадрат язгуур нь квадратаар өгсөн тоог буцаана.","Ижил суурьтай зэргийг үржүүлэхэд зэргүүдийг нэмнэ. Квадрат язгуурыг төгс квадрат тоонуудаас олно.","aᵐ·aⁿ=aᵐ⁺ⁿ; √(a²)=|a|","2⁴",16,"√81",9,"3²×3³",243,"√144",12,"5³",125],
+["Алгебрын илэрхийлэл ба үржигдэхүүн","Ижил гишүүдийг нэгтгэж, хаалтыг задлан үржигдэхүүнд задалж болно.","Хаалтыг задлахдаа гаднах үржигдэхүүнийг хаалт доторх гишүүн бүрээр үржүүлнэ.","a(b+c)=ab+ac; a²−b²=(a−b)(a+b)","3(x+4), x=2 үед",18,"2a+5a−3a",4,"5(x−2)", "5x−10","x²−9-ийг үржигдэхүүнд задал","(x−3)(x+3)","4(2y+1)", "8y+4"],
+["Шугаман функц","Функц нь x-ийн утга бүрд y-ийн утгыг харгалзуулна. y=kx+b нь шулууны тэгшитгэл.","Өгсөн x-ийг орлуулж y-г олно. k нь налалт, b нь y тэнхлэгтэй огтлолцох утга.","y=kx+b","y=2x+3 үед x=4",11,"y=−x+5 үед x=2",3,"y=3x үед x=−2",-6,"y=4x−1 үед x=3",11,"y=x+7 үед x=0",7],
+["Гурвалжин ба Пифагорын теорем","Тэгш өнцөгт гурвалжинд гипотенузын квадрат нь катетуудын квадратын нийлбэртэй тэнцүү.","c²=a²+b² томьёонд катетуудыг орлуулж, квадрат язгуур авна.","c²=a²+b²","Катетууд 3 ба 4 бол гипотенуз",5,"Катетууд 5 ба 12 бол гипотенуз",13,"Гипотенуз 10, нэг катет 6 бол нөгөө катет",8,"Талууд 6, 8, 10 бол тэгш өнцөгт үү?","тийм","Гурвалжны өнцгүүдийн нийлбэр",180],
+["Статистик ба магадлал","Дундаж нь утгуудын нийлбэрийг тооны ширхэгт хуваасантай тэнцүү. Магадлал нь таатай тохиолдлын тоог бүх боломжит тохиолдолд харьцуулна.","Дундаж олохдоо бүх өгөгдлийг нэмээд хэдэн өгөгдөл байгаагаар хуваана.","Дундаж=нийлбэр/n; P(A)=таатай/нийт","2, 4, 6 тоонуудын дундаж",4,"1, 3, 5, 7 тоонуудын дундаж",4,"Зоос шидэхэд сүлд буух магадлал (бутархай)","1/2","Шоо хаяхад 6 буух магадлал (бутархай)","1/6","3, 3, 6, 8 тоонуудын медиан",4.5]
+],
+"9":[
+["Квадрат тэгшитгэл","ax²+bx+c=0 (a≠0) хэлбэрийн тэгшитгэлийг квадрат тэгшитгэл гэнэ. Дискриминант шийдийн тоог тодорхойлно.","D=b²−4ac. D>0 бол хоёр бодит шийд, D=0 бол нэг давхар шийд, D<0 бол бодит шийдгүй.","D=b²−4ac; x=(-b±√D)/(2a)","x²−5x+6=0 тэгшитгэлийн язгууруудын нийлбэр",5,"x²−9=0 тэгшитгэлийн эерэг шийд",3,"x²−4x+4=0 шийд",2,"x²+2x+1=0 шийд",-1,"x²−7x+10=0 язгууруудын үржвэр",10],
+["Функц ба график","Квадрат функц y=ax²+bx+c-ийн график парабол байна. a>0 бол дээш, a<0 бол доош нээгдэнэ.","Оройн x координат x₀=−b/(2a). Энэ утгыг функцэд орлуулж y₀-г олно.","y=ax²+bx+c; x₀=−b/(2a)","y=x² үед x=−3",9,"y=2x+1 үед x=5",11,"y=x²−4 функцийн x=2 дахь утга",0,"y=−x² парабол дээш үү, доош уу?","доош","y=x²−6x+5 функцийн тэгүүдийн нийлбэр",6],
+["Тэгшитгэлийн систем","Хоёр хувьсагчтай системийн шийд нь хоёр тэгшитгэлийг зэрэг хангах хос утга юм.","Орлуулах аргаар нэг тэгшитгэлээс нэг хувьсагчийг илэрхийлээд нөгөөд орлуулна.","x+y=a; x−y=b бол x=(a+b)/2, y=(a−b)/2","x+y=10, x−y=2 үед x",6,"x+y=10, x−y=2 үед y",4,"2x+y=9, x=3 үед y",3,"x=2, y=5 үед 3x+2y",16,"x+y=7, x=4 үед y",3],
+["Тригонометрийн анхан шат","Тэгш өнцөгт гурвалжинд өнцгийн синус, косинус, тангенс нь талуудын харьцаа юм.","Өнцгийн эсрэг катет, залгаа катет, гипотенузыг ялгаж томьёонд орлуулна.","sinα=эсрэг катет/гипотенуз; cosα=залгаа катет/гипотенуз; tanα=эсрэг/залгаа","sin 30°",0.5,"cos 60°",0.5,"tan 45°",1,"sin 90°",1,"cos 0°",1],
+["Геометр ба тойрог","Тойргийн урт нь радиусаас, дугуйн талбай нь радиусын квадратаас хамаарна. Тойрогт багтсан өнцөг нь ижил нумд тулсан төв өнцгийн хагастай тэнцүү.","Радиус r-ийг ашиглан C=2πr, S=πr² томьёог хэрэглэнэ. π≈3.14.","C=2πr; S=πr²","r=7 үед тойргийн урт (π=22/7)",44,"r=3 үед дугуйн талбай (π≈3.14)",28.26,"Диаметр 10 бол радиус",5,"Төв өнцөг 80° бол ижил нумд тулсан багтсан өнцөг",40,"Диаметр 14 үед радиус",7]
+]
+};
+
+let currentGrade="6", currentTopic=0;
+const gradeSel=document.getElementById('grade');
+Object.keys(curriculum).forEach(g=>{let o=document.createElement('option');o.value=g;o.textContent=g+'-р анги';gradeSel.appendChild(o)});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getTopic(){return curriculum[currentGrade][currentTopic]}
+function renderTopics(){let box=document.getElementById('topics');box.innerHTML='';curriculum[currentGrade].forEach((t,i)=>{let b=document.createElement('button');b.className='topic-btn'+(i===currentTopic?' active':'');b.textContent=(i+1)+'. '+t[0];b.onclick=()=>{currentTopic=i;renderTopics();renderLesson()};box.appendChild(b)})}
+function renderLesson(){
+ const t=getTopic();document.getElementById('welcome').classList.add('hidden');document.getElementById('lesson').classList.remove('hidden');
+ document.getElementById('gradeLabel').textContent=currentGrade+'-Р АНГИ';document.getElementById('topicTitle').textContent=t[0];
+ document.getElementById('teach').innerHTML=`<h3>📖 Сэдвийн тайлбар</h3><p>${esc(t[1])}</p><div class="step"><b>Бодох заавар</b><br>${esc(t[2])}</div><h3>Жишээ бодлого</h3><div class="formula">${esc(t[4])} = ${esc(t[5])}</div><p class="muted small">Эхлээд өгөгдлөө тэмдэглэж, тохирох дүрэм/томьёогоо сонгоод алхам бүрээ шалгаарай.</p>`;
+ document.getElementById('formula').innerHTML=`<h3>📐 Томьёоны загвар</h3><div class="formula">${esc(t[3])}</div><p>${esc(t[2])}</p><div class="step"><b>Хэрэглэх дараалал</b><ol><li>Өгөгдсөн хэмжигдэхүүнээ ялгана.</li><li>Тохирох томьёог сонгоно.</li><li>Утгуудыг орлуулж бодно.</li><li>Хариуны нэгж, утгыг шалгана.</li></ol></div>`;
+ let practice=[];for(let i=0;i<5;i++)practice.push({q:t[4+i*2],a:t[5+i*2]});
+ document.getElementById('practice').innerHTML='<h3>✏️ Дасгал ажил</h3><p class="muted">5 бодлогыг бие даан бодоод хариугаа шалгаарай. Тоон хариуг тоогоор, үгэн хариуг өгөгдсөн хэлбэрээр бичнэ.</p>'+practice.map((p,i)=>questionHTML(p,i,'p')).join('')+'<button onclick="checkPractice()">Бүх хариуг шалгах</button><div id="practiceResult" class="score"></div>';
+ let tests=[];for(let i=0;i<5;i++){let idx=(i+2)%5;tests.push({q:t[4+idx*2],a:t[5+idx*2]})}
+ document.getElementById('test').innerHTML='<h3>📝 Сэдвийн шалгалт</h3><p class="muted">5 асуултад хариулаарай. Нэг зөв хариулт 20 оноо.</p>'+tests.map((p,i)=>questionHTML(p,i,'t')).join('')+'<button onclick="checkTest()">Шалгалт дуусгах</button><div id="testResult" class="score"></div>';
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab==='teach'));
+ document.querySelectorAll('.tabcontent').forEach(e=>e.classList.toggle('hidden',e.id!=='teach'));
+}
+function questionHTML(p,i,type){return `<div class="question" data-type="${type}" data-answer="${esc(p.a)}"><p>${i+1}. ${esc(p.q)}</p><input class="answer" aria-label="Хариулт ${i+1}" id="${type}${i}" placeholder="Хариугаа бичнэ үү"><div class="feedback" id="${type}f${i}"></div></div>`}
+function norm(s){return String(s).trim().toLowerCase().replace(/\s+/g,'').replace(/,/g,'.').replace(/[−–]/g,'-')}
+function checkSet(type){let correct=0;document.querySelectorAll(`[data-type="${type}"]`).forEach((el,i)=>{let ans=el.dataset.answer, val=document.getElementById(type+i).value;let good=norm(val)===norm(ans);if(good)correct++;let f=document.getElementById(type+'f'+i);f.className='feedback '+(good?'ok':'no');f.textContent=good?'Зөв!':'Зөв хариу: '+ans});return correct}
+function checkPractice(){let n=checkSet('p');document.getElementById('practiceResult').textContent=`${n}/5 зөв хариуллаа.`}
+function checkTest(){let n=checkSet('t');document.getElementById('testResult').textContent=`Таны оноо: ${n*20}/100 · ${n===5?'Маш сайн!':n>=3?'Сайн байна, дахин давтаарай.':'Зааврыг дахин уншаад оролдоорой.'}`}
+gradeSel.onchange=()=>{currentGrade=gradeSel.value;currentTopic=0;renderTopics();renderLesson()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tabcontent').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))});
+renderTopics();
+</script>
+</body></html>
